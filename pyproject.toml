@@ -14,7 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 server = [
-    "mcp[cli]>=1.0.0",
+    "mcp[cli]>=1.0.0,<2",  # 2.x removed Server.list_tools(); server.py uses the 1.x decorator API
     "click>=8.0",
 ]
 dev = [
