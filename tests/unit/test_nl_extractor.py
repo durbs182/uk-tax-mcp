@@ -38,7 +38,7 @@ _VALID_RESPONSE = f"{_VALID_DSL}\n<<<JSON\n{_VALID_JSON_BLOCK}\nJSON>>>"
 def _mock_anthropic(response_text: str):
     """Return a mock anthropic.Anthropic client whose create() returns response_text."""
     mock_message = MagicMock()
-    mock_message.content = [MagicMock(text=response_text)]
+    mock_message.content = [MagicMock(type="text", text=response_text)]
     mock_client = MagicMock()
     mock_client.messages.create.return_value = mock_message
     return mock_client
@@ -239,7 +239,7 @@ def _json(data: Any) -> str:
     return json.dumps(data, default=_default, indent=2)
 
 
-def tool_extract_rule(hmrc_text: str, model: str = "claude-3-5-haiku-20241022",
+def tool_extract_rule(hmrc_text: str, model: str = "claude-haiku-5-5",
                       mock_response: str = _VALID_RESPONSE) -> dict:
     """Replicate the server's extract_rule handler logic without MCP runtime."""
     from hmrc_tax_mcp.dsl.compiler import CompileError

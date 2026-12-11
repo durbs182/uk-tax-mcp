@@ -279,7 +279,7 @@ async def handle_list_tools() -> list[Any]:
                     },
                     "model": {
                         "type": "string",
-                        "default": "claude-3-5-haiku-20241022",
+                        "default": "claude-haiku-5-5",
                         "description": "Anthropic model to use for extraction.",
                     },
                 },
@@ -455,7 +455,7 @@ async def handle_call_tool(name: str, arguments: dict[str, Any]) -> list[Any]:
 
     if name == "extract_rule":
         hmrc_text = arguments.get("hmrc_text", "")
-        model = arguments.get("model", "claude-3-5-haiku-20241022")
+        model = arguments.get("model", "claude-haiku-5-5")
         try:
             extractor = NLExtractor(model=model)
             result = extractor.extract(hmrc_text)

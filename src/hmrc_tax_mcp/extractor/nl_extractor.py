@@ -115,7 +115,7 @@ class NLExtractor:
     def __init__(
         self,
         api_key: str | None = None,
-        model: str = "claude-3-5-haiku-20241022",
+        model: str = "claude-haiku-5-5",
         max_tokens: int = 1024,
     ) -> None:
         self.model = model
@@ -154,7 +154,8 @@ class NLExtractor:
                 }
             ],
         )
-        raw = message.content[0].text
+        # Haiku 5.5 thinks by default, so content can open with a thinking block.
+        raw = next((b.text for b in message.content if b.type == "text"), "")
         return _parse_response(raw)
 
 
